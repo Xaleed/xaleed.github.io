@@ -1,6 +1,6 @@
 // Buildless browser checks through Chrome's DevTools protocol. No npm dependencies.
 const fs=require('fs'),path=require('path'),http=require('http'),net=require('net'),crypto=require('crypto'),{spawn}=require('child_process');
-const root=process.cwd(),out=path.join(process.env.TEMP,'tn-talk-qa-20261115');fs.mkdirSync(out,{recursive:true});
+const root=process.cwd(),out=path.join(process.env.TEMP,'tn-talk-qa-results');fs.mkdirSync(out,{recursive:true});
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 class CDP{
   constructor(url){this.url=new URL(url);this.id=0;this.pending=new Map();this.events=[];this.buf=Buffer.alloc(0);}
@@ -23,29 +23,41 @@ async function main(){
     await c.send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
     await c.send('Page.navigate',{url:'http://127.0.0.1:8765/presentation/tn_talk.html'});
     for(let i=0;i<80;i++){if(await c.eval("typeof window.deckTo==='function' && !!document.querySelector('mjx-container')"))break;await pause(500);}
-    const env=await c.eval("({browser:navigator.userAgent,plotly:window.Plotly?.version,mathjax:window.MathJax?.version,slides:document.querySelectorAll('.slide').length,mathErrors:[...document.querySelectorAll('mjx-merror')].map(e=>e.textContent)})");
+    const env=await c.eval("({browser:navigator.userAgent,plotly:window.Plotly?.version,mathjax:window.MathJax?.version,main:document.querySelectorAll('.slide:not([data-backup])').length,backups:document.querySelectorAll('.slide[data-backup]').length,mathErrors:[...document.querySelectorAll('mjx-merror')].map(e=>e.textContent)})");
     console.log(JSON.stringify(env));
     await c.eval('deckTo(1)');
     const simplexBefore=await c.eval("document.getElementById('simplex-label').textContent");
     await c.eval("(()=>{const s=document.getElementById('simplex-demo'),p=s.createSVGPoint();p.x=200;p.y=250;const q=p.matrixTransform(s.getScreenCTM());s.dispatchEvent(new MouseEvent('click',{clientX:q.x,clientY:q.y,bubbles:true}));})()");
     const simplexInteractive=await c.eval("document.getElementById('simplex-label').textContent!=="+JSON.stringify(simplexBefore));
-    await c.eval("deckTo(7);document.getElementById('tree-trace').click()");
+    await c.eval("deckTo(5);document.getElementById('tree-trace').click()");
     const treeInteractive=await c.eval("document.getElementById('tree-route').style.display!=='none' && document.getElementById('tree-trace').getAttribute('aria-pressed')==='true'");
     await c.eval("document.getElementById('tree-trace').click()");
     const checks=[];
-    for(let i=0;i<(process.env.TN_PRINT_ONLY?0:42);i++){
+    const resultOverlap=[];
+    for(let i=0;i<(process.env.TN_PRINT_ONLY?0:env.main);i++){
       await c.eval(`deckTo(${i})`);await pause(450);
       const result=await c.eval(`(()=>{const s=document.querySelector('.slide.active'),r=s.getBoundingClientRect();return {n:${i+1},title:s.dataset.title,number:document.getElementById('num').textContent,plots:[...s.querySelectorAll('.plot')].map(p=>({id:p.id,drawn:!!p.data,width:p.clientWidth,height:p.clientHeight})),overflow:[...s.querySelectorAll('h1,h2,p,li,table,.ctl,.readout,.plot,.box,img,svg.fig')].filter(e=>!e.closest('aside')&&!e.closest('.js-plotly-plot')).filter(e=>{const b=e.getBoundingClientRect();return b.bottom>r.bottom-26||b.right>r.right-20||b.left<r.left;}).map(e=>({tag:e.tagName,text:e.textContent.slice(0,80),bottom:e.getBoundingClientRect().bottom})),imageOK:[...s.querySelectorAll('img')].every(e=>e.complete&&e.naturalWidth>0)};})()`);
+      if(i>=27 && i<=31 && i!==29) {
+        const overlaps=await c.eval("(()=>{const s=document.querySelector('.research-result.active');return [...s.children].slice(1).flatMap(e=>{const a=e.previousElementSibling.getBoundingClientRect(),b=e.getBoundingClientRect();return a.bottom>b.top+1?[e.className]:[];});})()");
+        if(overlaps.length||result.overflow.length)resultOverlap.push({title:result.title,overlaps,overflow:result.overflow});
+      }
       checks.push(result);await c.shot('slide-'+String(i+1).padStart(2,'0')+'.png');
     }
     if(!process.env.TN_PRINT_ONLY)fs.writeFileSync(path.join(out,'slide-checks.json'),JSON.stringify(checks,null,2));
+    if(resultOverlap.length)throw Error(JSON.stringify(resultOverlap));
     console.log('Slide checks: '+JSON.stringify(checks.filter(c=>c.overflow.length||c.plots.some(p=>!p.drawn)||!c.imageOK)));
-    await c.eval("deckTo(17);document.getElementById('l-sph').click();document.getElementById('l-lines').click();document.getElementById('l-points').click()");await pause(300);
-    const toggles=await c.eval("['l-sph','l-lines','l-points'].map(id=>document.getElementById(id).getAttribute('aria-pressed'))");
-    await c.eval("['l-sph','l-lines','l-points'].forEach(id=>document.getElementById(id).click());deckTo(22);[1,2,3,4].forEach(i=>document.getElementById('t-s'+i).click())");
-    await c.eval("deckTo(31);document.getElementById('r-rm').click()");await pause(200);
-    const metric=await c.eval("document.getElementById('r-rm').getAttribute('aria-pressed')");
-    await c.eval("document.getElementById('r-ad').click();deckTo(15);let a=document.getElementById('dc-a1');a.value=15;a.dispatchEvent(new Event('input'));deckTo(37)");
+    const lift=await c.eval("(async()=>{deckTo(15); const p=document.getElementById('fLift'); await new Promise(r=>setTimeout(r,250)); const start=p.data.length; const states=[]; for(const id of ['l-tri','l-sph','l-points','l-lines']){const b=document.getElementById(id); if(b.getAttribute('aria-pressed')!=='false') return false; b.click(); await new Promise(r=>setTimeout(r,180)); states.push(p.data.length);} return states.every((n,i)=>n>(i?states[i-1]:start));})()");
+    const tnLayers=await c.eval("(async()=>{deckTo(19);const p=document.getElementById('fTNdef'), buttons=[...document.querySelectorAll('#tn-layers button')];const wait=()=>new Promise(r=>setTimeout(r,200));await wait();if(buttons.length!==6 || buttons.map(b=>b.getAttribute('aria-pressed')).join()!=='true,true,false,false,false,false')return false;for(const button of buttons){const before=p.data.length, state=button.getAttribute('aria-pressed'), others=buttons.filter(b=>b!==button), otherStates=others.map(b=>b.getAttribute('aria-pressed')).join();button.click();await wait();const after=p.data.length;if((state==='true'?after>=before:after<=before)||button.getAttribute('aria-pressed')===state||others.map(b=>b.getAttribute('aria-pressed')).join()!==otherStates)return false;button.click();await wait();if(p.data.length!==before||button.getAttribute('aria-pressed')!==state)return false;}return true;})()");
+    const tables=await c.eval("document.querySelectorAll('.metric-table tbody tr').length===24 && document.querySelectorAll('.metric-table tbody td').length===72");
+    if(!lift||!tnLayers||!tables) throw Error(JSON.stringify({lift,tnLayers,tables}));
+    const researchResults=await c.eval("(()=>{const results=[...document.querySelectorAll('.research-result')], cells=t=>[...t.querySelectorAll('tbody td')].map(e=>e.textContent);return {slides:results.length,aucRows:results[1].querySelectorAll('tbody tr').length,auc:cells(results[1]),mean:cells(results[2]),probability:cells(results[3]),researchMathErrors:results.flatMap(s=>[...s.querySelectorAll('mjx-merror')].map(e=>e.textContent))};})()");
+    const verifiedAuc='0.999 0.995 0.998 0.999 0.993 0.996 1.000 0.999 0.998 0.999 0.992 0.989 0.810 0.987 0.932 0.814 0.986 0.940 0.729 0.980 0.915 0.714 0.954 0.895 0.911 0.907 0.950 0.908 0.914 0.948 0.892 0.902 0.952 0.854 0.918 0.919';
+    if(researchResults.slides!==4 || researchResults.aucRows!==6 || researchResults.auc.join(' ')!==verifiedAuc ||
+       researchResults.mean.join(' ')!=='0.2342 0.01351 0.2828 0.01506 0.3607 0.02032' ||
+       researchResults.probability.join(' ')!=='0.005312 0.005642 0.005891 0.012048' || researchResults.researchMathErrors.length) {
+      throw Error('Research results differ from the verified tables');
+    }
+    await c.eval("deckTo(13);const a=document.getElementById('dc-a1');a.value=15;a.dispatchEvent(new Event('input'));deckTo(29)");
     await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'n'});await c.send('Input.dispatchKeyEvent',{type:'keyUp',key:'n'});
     const notes=await c.eval("({visible:document.getElementById('ovl').classList.contains('on'),say:document.getElementById('ovl').textContent.includes('SAY:'),target:document.getElementById('ovl').textContent.includes('45 seconds')})");
     await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'n'});
@@ -55,27 +67,39 @@ async function main(){
     const navigation=await c.eval("location.hash");
     let speakerSync=false;
     const popup=popups.find(t=>t.type==='page'&&t.id!==tabs.find(t=>t.type==='page').id);
-    if(popup){const nc=await new CDP(popup.webSocketDebuggerUrl).connect();speakerSync=await nc.eval("document.getElementById('t')?.textContent.startsWith('39 / 42') && document.getElementById('n')?.textContent.includes('REMEMBER:')");nc.socket.destroy();}
+    if(popup){const nc=await new CDP(popup.webSocketDebuggerUrl).connect();speakerSync=await nc.eval("document.getElementById('t')?.textContent.startsWith('31 / 34') && document.getElementById('x')?.textContent.includes('Predicting the probability of a structural zero')");nc.socket.destroy();}
+    if(!speakerSync)throw Error('Speaker window did not follow navigation');
     await c.send('Page.bringToFront');
     await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'f'});await pause(250);
     const fullscreen=await c.eval("!!document.fullscreenElement");if(fullscreen)await c.eval("document.exitFullscreen()");
     let sliderCount=0;
-    for(let i=0;i<(process.env.TN_PRINT_ONLY?0:42);i++){
+    for(let i=0;i<(process.env.TN_PRINT_ONLY?0:env.main);i++){
       await c.eval(`deckTo(${i})`);
       sliderCount+=await c.eval("(()=>{const inputs=[...document.querySelectorAll('.slide.active input[type=range]')];for(const e of inputs){const v=e.value;e.value=Math.min(+e.max,+v+(+e.step||1));e.dispatchEvent(new Event('input'));e.value=v;e.dispatchEvent(new Event('input'));}return inputs.length})()");
       await pause(120);
     }
-    await c.send('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});await c.eval('deckTo(33)');await pause(300);await c.shot('lucas-1920.png');
+    await c.send('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});await c.eval('deckTo(25)');await pause(300);await c.shot('results-1920.png');
+    await c.send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+    await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'End'});
+    await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight'});
+    const stopsAtEnd=await c.eval("location.hash==='#34' && document.getElementById('num').textContent==='34 / 34'");
+    if(!stopsAtEnd) throw Error('Navigation did not stop on the final slide');
+    await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowLeft'});
+    const previous=await c.eval("location.hash==='#33'");
+    if(!previous) throw Error('Previous navigation failed');
+    await c.send('Emulation.setDeviceMetricsOverride',{width:800,height:600,deviceScaleFactor:1,mobile:false});
+    await c.eval('deckTo(3)');await pause(300);
+    const responsive=await c.eval("(()=>{const s=document.getElementById('stage').getBoundingClientRect();return s.width<=innerWidth && s.height<=innerHeight})()");
     await c.send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
     await c.eval('window.print=()=>{window.printInvoked=true};true');
     await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'p'});
     for(let i=0;i<100;i++){if(await c.eval('!!window.deckPrintReady'))break;await pause(500);}
-    const print=await c.eval("({ready:!!window.deckPrintReady,staticImages:document.querySelectorAll('img.static').length,slides:document.querySelectorAll('.slide').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length})");
+    const print=await c.eval("({ready:!!window.deckPrintReady,staticImages:document.querySelectorAll('img.static').length,main:document.querySelectorAll('.slide:not([data-backup])').length,backups:document.querySelectorAll('.slide[data-backup]').length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length})");
     const pdf=await c.send('Page.printToPDF',{printBackground:true,preferCSSPageSize:true});const pdfBuffer=Buffer.from(pdf.data,'base64');fs.writeFileSync(path.join(out,'tn_talk.pdf'),pdfBuffer);
     print.pdfPages=(pdfBuffer.toString('latin1').match(/\/Type \/Page\b/g)||[]).length;
-    if(print.pdfPages!==42)throw Error('Expected 42 PDF pages, got '+print.pdfPages);
+    if(print.pdfPages!==env.main)throw Error('Unexpected PDF page count: '+print.pdfPages);
     const errors=c.events.filter(e=>e.method==='Runtime.exceptionThrown'||e.method==='Log.entryAdded'&&e.params.entry.level==='error');
-    const report={env,simplexInteractive,treeInteractive,toggles,metric,notes,popupOpened:popups.length>1,speakerSync,navigation,fullscreen,sliderCount,print,errors};fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));console.log('Artifacts: '+out);
+    const report={env,simplexInteractive,treeInteractive,lift,tnLayers,tables,researchResults,notes,popupOpened:popups.length>1,speakerSync,navigation,fullscreen,sliderCount,stopsAtEnd,previous,responsive,print,errors};fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));console.log('Artifacts: '+out);
   }finally{if(c){try{await c.send('Browser.close');}catch{}c.socket.destroy();}browser.kill();server.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

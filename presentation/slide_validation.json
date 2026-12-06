@@ -2,7 +2,7 @@
   {
     "n": 1,
     "title": "Title",
-    "number": "1 / 42",
+    "number": "1 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
@@ -10,7 +10,7 @@
   {
     "n": 2,
     "title": "Compositional data: the simplex",
-    "number": "2 / 42",
+    "number": "2 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
@@ -18,7 +18,7 @@
   {
     "n": 3,
     "title": "Closure transformation",
-    "number": "3 / 42",
+    "number": "3 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
@@ -26,7 +26,7 @@
   {
     "n": 4,
     "title": "An example of compositional data",
-    "number": "4 / 42",
+    "number": "4 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
@@ -34,102 +34,86 @@
   {
     "n": 5,
     "title": "Title",
-    "number": "1 / 42",
+    "number": "1 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 6,
-    "title": "The prediction problem",
-    "number": "6 / 42",
+    "title": "How a decision tree works",
+    "number": "6 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 7,
-    "title": "Random forest overview",
-    "number": "7 / 42",
+    "title": "Splitting a node",
+    "number": "7 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 8,
-    "title": "How a decision tree works",
-    "number": "8 / 42",
+    "title": "A simple split example",
+    "number": "8 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 9,
-    "title": "Splitting a node",
-    "number": "9 / 42",
+    "title": "MSE splitting",
+    "number": "9 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 10,
-    "title": "A simple split example",
-    "number": "10 / 42",
+    "title": "Likelihood-based splitting",
+    "number": "10 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 11,
-    "title": "MSE splitting",
-    "number": "11 / 42",
+    "title": "Prediction based on random forests",
+    "number": "11 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 12,
-    "title": "Likelihood-based splitting",
-    "number": "12 / 42",
+    "title": "Three approaches to compositional modelling",
+    "number": "12 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 13,
-    "title": "Prediction using forest weights",
-    "number": "13 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 14,
-    "title": "Three approaches to compositional modelling",
-    "number": "14 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 15,
-    "title": "Dirichlet distribution",
-    "number": "15 / 42",
+    "title": "The Dirichlet distribution",
+    "number": "13 / 34",
     "plots": [
       {
         "id": "fDir",
         "drawn": true,
         "width": 623,
-        "height": 532
+        "height": 556
       }
     ],
     "overflow": [],
     "imageOK": true
   },
   {
-    "n": 16,
+    "n": 14,
     "title": "Dirichlet contour sets",
-    "number": "16 / 42",
+    "number": "14 / 34",
     "plots": [
       {
         "id": "fDirContour",
@@ -142,30 +126,30 @@
     "imageOK": true
   },
   {
-    "n": 17,
-    "title": "Limitation of Dirichlet covariance",
-    "number": "17 / 42",
+    "n": 15,
+    "title": "Dirichlet versus tangent normal: an example",
+    "number": "15 / 34",
     "plots": [
       {
         "id": "fDL1",
         "drawn": true,
-        "width": 392,
-        "height": 532
+        "width": 573,
+        "height": 311
       },
       {
         "id": "fDL2",
         "drawn": true,
-        "width": 392,
-        "height": 532
+        "width": 573,
+        "height": 311
       }
     ],
     "overflow": [],
     "imageOK": true
   },
   {
-    "n": 18,
+    "n": 16,
     "title": "Square-root transformation",
-    "number": "18 / 42",
+    "number": "16 / 34",
     "plots": [
       {
         "id": "fLift",
@@ -178,67 +162,46 @@
     "imageOK": true
   },
   {
-    "n": 19,
+    "n": 17,
     "title": "Kent distribution",
-    "number": "19 / 42",
+    "number": "17 / 34",
+    "plots": [],
+    "overflow": [],
+    "imageOK": true
+  },
+  {
+    "n": 18,
+    "title": "Kent simulated data",
+    "number": "18 / 34",
+    "plots": [
+      {
+        "id": "fKS1",
+        "drawn": true,
+        "width": 452,
+        "height": 454
+      },
+      {
+        "id": "fKS2",
+        "drawn": true,
+        "width": 373,
+        "height": 454
+      }
+    ],
+    "overflow": [],
+    "imageOK": true
+  },
+  {
+    "n": 19,
+    "title": "Why Kent fitting is expensive",
+    "number": "19 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 20,
-    "title": "Kent contours",
-    "number": "20 / 42",
-    "plots": [
-      {
-        "id": "fKent",
-        "drawn": true,
-        "width": 452,
-        "height": 489
-      },
-      {
-        "id": "fKentT",
-        "drawn": true,
-        "width": 373,
-        "height": 489
-      }
-    ],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 21,
-    "title": "Kent simulated data",
-    "number": "21 / 42",
-    "plots": [
-      {
-        "id": "fKS1",
-        "drawn": true,
-        "width": 452,
-        "height": 509
-      },
-      {
-        "id": "fKS2",
-        "drawn": true,
-        "width": 373,
-        "height": 509
-      }
-    ],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 22,
-    "title": "Why Kent fitting is expensive",
-    "number": "22 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 23,
     "title": "Tangent-normal construction",
-    "number": "23 / 42",
+    "number": "20 / 34",
     "plots": [
       {
         "id": "fTNdef",
@@ -251,9 +214,9 @@
     "imageOK": true
   },
   {
-    "n": 24,
+    "n": 21,
     "title": "Tangent-normal size and shape",
-    "number": "24 / 42",
+    "number": "21 / 34",
     "plots": [
       {
         "id": "fKBa",
@@ -272,24 +235,9 @@
     "imageOK": true
   },
   {
-    "n": 25,
-    "title": "TN contours",
-    "number": "25 / 42",
-    "plots": [
-      {
-        "id": "fLev",
-        "drawn": true,
-        "width": 623,
-        "height": 525
-      }
-    ],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 26,
+    "n": 22,
     "title": "Three connected spaces",
-    "number": "26 / 42",
+    "number": "22 / 34",
     "plots": [
       {
         "id": "fC1",
@@ -314,150 +262,97 @@
     "imageOK": true
   },
   {
+    "n": 23,
+    "title": "Additive summary statistics",
+    "number": "23 / 34",
+    "plots": [],
+    "overflow": [],
+    "imageOK": true
+  },
+  {
+    "n": 24,
+    "title": "TN splitting criterion",
+    "number": "24 / 34",
+    "plots": [],
+    "overflow": [],
+    "imageOK": true
+  },
+  {
+    "n": 25,
+    "title": "Multivariate logistic-normal",
+    "number": "25 / 34",
+    "plots": [],
+    "overflow": [],
+    "imageOK": true
+  },
+  {
+    "n": 26,
+    "title": "Aitchison distance",
+    "number": "26 / 34",
+    "plots": [],
+    "overflow": [],
+    "imageOK": true
+  },
+  {
     "n": 27,
-    "title": "Additive summaries",
-    "number": "27 / 42",
+    "title": "Averaged RMSE",
+    "number": "27 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 28,
-    "title": "Efficient approximate TN splitting",
-    "number": "28 / 42",
+    "title": "How well do forests identify informative variables?",
+    "number": "28 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 29,
-    "title": "Jacobian approximation validation",
-    "number": "29 / 42",
+    "title": "Detecting informative variables",
+    "number": "29 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 30,
-    "title": "Kent versus TN",
-    "number": "30 / 42",
+    "title": "Structural-zero simulation",
+    "number": "30 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 31,
-    "title": "Multivariate logistic-normal",
-    "number": "31 / 42",
+    "title": "Mean prediction in the presence of structural zeros",
+    "number": "31 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 32,
-    "title": "Simulation prediction accuracy",
-    "number": "32 / 42",
-    "plots": [
-      {
-        "id": "fRes",
-        "drawn": true,
-        "width": 1171,
-        "height": 446
-      }
-    ],
+    "title": "Predicting the probability of a structural zero",
+    "number": "32 / 34",
+    "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 33,
-    "title": "Relative prediction errors",
-    "number": "33 / 42",
-    "plots": [
-      {
-        "id": "fRel",
-        "drawn": true,
-        "width": 1171,
-        "height": 513
-      }
-    ],
+    "title": "Main conclusions",
+    "number": "33 / 34",
+    "plots": [],
     "overflow": [],
     "imageOK": true
   },
   {
     "n": 34,
-    "title": "LUCAS soil-texture prediction",
-    "number": "34 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 35,
-    "title": "Why zeros matter",
-    "number": "35 / 42",
-    "plots": [
-      {
-        "id": "fZero",
-        "drawn": true,
-        "width": 623,
-        "height": 515
-      }
-    ],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 36,
-    "title": "Earlier exploratory experiment",
-    "number": "36 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 37,
-    "title": "Structural-zero simulation",
-    "number": "37 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 38,
-    "title": "Predicting zero probability",
-    "number": "38 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 39,
-    "title": "Recovering the true probability",
-    "number": "39 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 40,
-    "title": "Zero-probability prediction errors",
-    "number": "40 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 41,
-    "title": "Main conclusions",
-    "number": "41 / 42",
-    "plots": [],
-    "overflow": [],
-    "imageOK": true
-  },
-  {
-    "n": 42,
     "title": "Thank you",
-    "number": "42 / 42",
+    "number": "34 / 34",
     "plots": [],
     "overflow": [],
     "imageOK": true

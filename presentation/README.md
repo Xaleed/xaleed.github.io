@@ -1,28 +1,14 @@
-# Compositional random forest conference presentation
+# Random forest for compositional data
 
-Open [tn_talk.html](tn_talk.html) in a modern browser. No build step is required. Keep the assets folder beside the HTML. Plotly and research figures are local; MathJax 3.2.2 and web fonts require internet. Serif/monospace fallback fonts are provided.
+Open [the interactive presentation](tn_talk.html) and keep the [assets folder](assets/) next to it. Plotly and the figures are local. MathJax and web fonts load from the web.
 
-The deck has **42 slides**, a **24:18** slide plan and **2,459 spoken words**. Allow about 25 minutes including visual actions and pauses.
+The current deck is based on the [42-slide backup](tn_talk_before_29_slide_rebuild.html), with nine slides removed and the requested slides brought over from the shorter rebuild. The current deck has **34 slides** and a **25:00** planned allocation. It adds variable detection and Structural K results and consolidates the zero-probability material. The [PDF](tn_talk.pdf) contains the same sequence. The [original 36-slide HTML](tn_talk_original_36.html) is also available.
 
-## Controls
+- Use the arrow keys to navigate, F for fullscreen, S for synced private notes and N for on-slide notes.
+- On slide 16, add the triangle, sphere, projected observations and projection lines to the original points.
+- On slide 20, toggle the sphere, observations, tangent plane, projected observations, normal contours and TN contours independently.
+- Slides 26 and 27 report Aitchison distance and averaged RMSE × 100 across all four sample sizes.
+- Slides 28 and 29 explain and report variable detection. Slides 31 and 32 report Structural K conditional-mean and zero-probability prediction separately.
+- Press P to prepare the figures and open Print/PDF. Reload to return to the interactive deck.
 
-- Arrow keys, Space, Enter and Page Up/Down: navigate. Home/End: first/last slide.
-- F: fullscreen; focus the main presentation window first.
-- S: private speaker window with synchronized notes, elapsed time, current target and next-slide title. Allow the popup.
-- N: show notes on the presentation itself; this is visible to the audience.
-- P: prepare all charts as static images, then open print/PDF. Reload afterwards to return to interactive mode. The ?print query also prepares print mode. Use P rather than the browser's direct print shortcut.
-- #7 opens slide 7.
-- Slide 2: click the simplex to move the example composition. Slide 8: trace a prediction path.
-- Slide 18: independently toggle triangle, sphere, lines and projected observations.
-- Slide 23: step through the TN construction. Slide 32: switch Aitchison/RMSE.
-
-## Rehearsal and review
-
-- [Complete speaker script](../presentation_speaker_notes.md)
-- [Timing report and section allocations](TIMING_REPORT.md)
-- [Scientific consistency and source conflicts](SCIENTIFIC_REVIEW.md)
-- [Browser and print validation](VALIDATION_REPORT.md)
-- [Change summary](../presentation_changes.md)
-- [Machine-readable timing](timing.json) and [source provenance](results_provenance.json)
-
-[Assets](assets/) contains the verified research figures, supporting PDFs/table and the local Plotly library with its original license header. The zero-probability results are supported by the completed 15 November report; they are not yet in the located manuscript.
+The [validation report](VALIDATION_REPORT.md) describes the Chrome checks. The [separate speaking notes](../presentation_speaker_notes.md) and earlier scientific and timing reports describe the 42-slide version.
